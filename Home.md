@@ -17,5 +17,14 @@ Very simple and effective plugin for Solr status check. With Nagios integration 
 
 here **host_address** is your target solr instance and **context_path** is nothing but your solr core to be monitor.
 
- 
+# ec2_cloudwatch_[cpu|net].php
 
+Both the ec2 cloudwatch plugins are identical in nature. Only we have changed the Target of info gathering as per our need. These PHP scripts _**are using AWS API ver sdk-1.5.12**_
+
+    Usage : php ec2_cloudwatch_cpu.php -a <access_key> -s <secrete_key> -i <instance_public_url> -w <warning_threshold> -c <critical_threshold> 
+
+# ec2_event_check.php
+
+Most of the time AWS carry out the Maintenance activities as a result they have asked to perform some activities on the EC2 instance. Such activities usually get informed to end user via mail. You can add an extra and effective way of check of events through Nagios plugin. This plugin can monitor the AWS even tab and alert you for any set event by AWS for your account.
+
+    USAGE : ec2_event_check.php <access_key> <secret_key>
